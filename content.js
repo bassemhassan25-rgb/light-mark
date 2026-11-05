@@ -13,7 +13,9 @@ window.SITE_CONTENT = {
   hero: {
     title: 'فكرتك… تستاهل تتشاف', highlight: 'تستاهل تتشاف',
     description: 'من التصوير لإعلانات الـAI وتصميم المواقع… بنحوّل فكرتك لحضور يلفت النظر',
-    primary: 'شوف شغلنا', secondary: 'ابدأ مشروعك',
+    primary: 'شوف شغلنا', secondary: 'جهّز طلبك مع المساعد',
+    whatsappLabel: 'ناقش مشروعك على واتساب',
+    whatsappMessage: 'السلام عليكم، شفت أعمال بصمة ضوء وحابب أعرف تفاصيل تنفيذ مشروع.',
     primaryHref: '#works-section', secondaryHref: '#assistant',
     videoDesktop: 'assets/hero/reel-desktop.mp4', videoMobile: 'assets/hero/reel-mobile.mp4',
     posterDesktop: 'assets/hero/reel-poster-desktop.webp', posterMobile: 'assets/hero/reel-poster-mobile.webp'
@@ -63,14 +65,14 @@ window.SITE_CONTENT = {
      يدعم القسم أيضًا روابط أعمال خارجية بحقلي url وimage.
      يبقى القسم مخفيًا تلقائيًا إذا أصبحت القائمة فارغة. */
   works: [
-    { id: 'work-01', title: 'نموذج ١', video: 'assets/works/work-01.mp4', image: 'assets/works/work-01.jpg', width: 576, height: 1024, duration: 39 },
-    { id: 'work-02', title: 'نموذج ٢', video: 'assets/works/work-02.mp4', image: 'assets/works/work-02.jpg', width: 576, height: 1024, duration: 44 },
-    { id: 'work-03', title: 'نموذج ٣', video: 'assets/works/work-03.mp4', image: 'assets/works/work-03.jpg', width: 576, height: 1024, duration: 69 },
-    { id: 'work-04', title: 'نموذج ٤', video: 'assets/works/work-04.mp4', image: 'assets/works/work-04.jpg', width: 576, height: 1024, duration: 25 },
-    { id: 'work-05', title: 'نموذج ٥', video: 'assets/works/work-05.mp4', image: 'assets/works/work-05.jpg', width: 576, height: 1024, duration: 59 },
-    { id: 'work-06', title: 'نموذج ٦', video: 'assets/works/work-06.mp4', image: 'assets/works/work-06.jpg', width: 576, height: 1024, duration: 47 },
-    { id: 'work-07', title: 'نموذج ٧', video: 'assets/works/work-07.mp4', image: 'assets/works/work-07.jpg', width: 576, height: 1024, duration: 24 },
-    { id: 'work-08', title: 'نموذج ٨', video: 'assets/works/work-08.mp4', image: 'assets/works/work-08.jpg', width: 1024, height: 576, duration: 45 }
+    { id: 'work-01', title: 'مشروب بالفواكه — نموذج إعلاني', video: 'assets/works/work-01.mp4', image: 'assets/works/work-01.jpg', width: 576, height: 1024, duration: 39 },
+    { id: 'work-02', title: 'مشروب في المقهى — نموذج إعلاني', video: 'assets/works/work-02.mp4', image: 'assets/works/work-02.jpg', width: 576, height: 1024, duration: 44 },
+    { id: 'work-03', title: 'عبوة متحركة — نموذج إعلاني', video: 'assets/works/work-03.mp4', image: 'assets/works/work-03.jpg', width: 576, height: 1024, duration: 69 },
+    { id: 'work-04', title: 'تغذية للرجال — نموذج إعلاني', video: 'assets/works/work-04.mp4', image: 'assets/works/work-04.jpg', width: 576, height: 1024, duration: 25 },
+    { id: 'work-05', title: 'مشروب في المطبخ — نموذج إعلاني', video: 'assets/works/work-05.mp4', image: 'assets/works/work-05.jpg', width: 576, height: 1024, duration: 59 },
+    { id: 'work-06', title: 'تغذية للأمهات — نموذج إعلاني', video: 'assets/works/work-06.mp4', image: 'assets/works/work-06.jpg', width: 576, height: 1024, duration: 47 },
+    { id: 'work-07', title: 'تغذية ولياقة — نموذج إعلاني', video: 'assets/works/work-07.mp4', image: 'assets/works/work-07.jpg', width: 576, height: 1024, duration: 24 },
+    { id: 'work-08', title: 'صلصة طماطم — نموذج إعلاني', video: 'assets/works/work-08.mp4', image: 'assets/works/work-08.jpg', width: 1024, height: 576, duration: 45 }
   ],
   /* قسم مستقل: فيديوهات إعلانات AI وأوصافها ورسالة واتساب. */
   aiAds: {
@@ -153,16 +155,6 @@ window.SITE_CONTENT = {
         "description": "عرض عبوة مشروب بالفراولة وسط ألوان وردية وقلوب وزهور."
       },
       {
-        "id": "ai-food-08",
-        "video": "assets/ai-food/ai-food-08.mp4",
-        "image": "assets/ai-food/ai-food-08.jpg",
-        "width": 464,
-        "height": 848,
-        "duration": 15,
-        "title": "عطر بأجواء خليجية",
-        "description": "عرض زجاجة عطر بين مشاهد ليلية ولقطات بطابع خليجي."
-      },
-      {
         "id": "ai-food-09",
         "video": "assets/ai-food/ai-food-09.mp4",
         "image": "assets/ai-food/ai-food-09.jpg",
@@ -211,6 +203,28 @@ window.SITE_CONTENT = {
         "duration": 6,
         "title": "زبادي بأجواء رمضانية",
         "description": "عبوة زبادي مع فوانيس وهلال وخلفية شرقية دافئة."
+      }
+    ]
+  },
+  /* قسم العطور مستقل عن الأغذية. المعرّف ومسارات المقطع ثابتة لحفظ الروابط القديمة. */
+  aiPerfume: {
+    title: 'إعلانات العطور بالذكاء الاصطناعي',
+    eyebrow: 'إبداع بالذكاء الاصطناعي',
+    description: 'نموذج إعلاني للعطور، مصنوع باستخدام تقنيات الذكاء الاصطناعي.',
+    aiLabel: 'مصنوع بالذكاء الاصطناعي',
+    actionLabel: 'عايز إعلان AI لمنتجي',
+    playLabel: 'تشغيل الفيديو',
+    message: 'شاهدت نموذج العطر المصنوع بالذكاء الاصطناعي، وأرغب في عمل إعلان مشابه لمنتجي.',
+    videos: [
+      {
+        id: 'ai-food-08',
+        video: 'assets/ai-food/ai-food-08.mp4',
+        image: 'assets/ai-food/ai-food-08.jpg',
+        width: 464,
+        height: 848,
+        duration: 15,
+        title: 'عطر بأجواء خليجية',
+        description: 'عرض زجاجة عطر بين مشاهد ليلية ولقطات بطابع خليجي.'
       }
     ]
   },

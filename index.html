@@ -14,9 +14,12 @@
   <link rel="preload" as="image" href="assets/hero/reel-poster-mobile.webp" media="(max-width: 800px)" fetchpriority="high">
   <link rel="preload" href="assets/tajawal-arabic-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/tajawal-arabic-700.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=cinema-1">
-  <script src="content.js?v=cinema-1" defer></script>
-  <script src="app.js?v=cinema-1" defer></script>
+  <link rel="stylesheet" href="styles.css?v=portfolio-review-1">
+  <script src="content.js?v=portfolio-review-1" defer></script>
+  <script src="app.js?v=portfolio-review-1" defer></script>
+  <link rel="stylesheet" href="assets/assistant/widget.css?v=standalone-1">
+  <script src="assets/assistant/config.js?v=standalone-1" defer></script>
+  <script src="assets/assistant/launcher.js?v=standalone-1" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">انتقل للمحتوى</a>
@@ -34,7 +37,7 @@
         <a href="#assistant">جهّز طلبك</a>
         <a href="#contact">تواصل معنا</a>
       </nav>
-      <a class="header-cta" href="#assistant">خلّينا نبدأ <span aria-hidden="true">↗</span></a>
+      <a class="header-cta" href="#assistant">خلّينا نبدأ <span data-icon="arrowUpRight" aria-hidden="true"></span></a>
     </div>
   </header>
   <main id="main">
@@ -54,9 +57,10 @@
           <h1 id="hero-title">فكرتك… <span class="hero-title-accent">تستاهل تتشاف</span></h1>
           <p class="hero-description" id="hero-description">من التصوير لإعلانات الـAI وتصميم المواقع… بنحوّل فكرتك لحضور يلفت النظر</p>
           <div class="hero-actions">
-            <a class="button button-gold" href="#works-section" id="hero-primary">شوف شغلنا <span aria-hidden="true">↙</span></a>
-            <a class="button button-outline" href="#assistant" id="hero-secondary">ابدأ مشروعك <span aria-hidden="true">←</span></a>
+            <a class="button button-gold" href="https://wa.me/96560979388?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B4%D9%81%D8%AA%20%D8%A3%D8%B9%D9%85%D8%A7%D9%84%20%D8%A8%D8%B5%D9%85%D8%A9%20%D8%B6%D9%88%D8%A1%20%D9%88%D8%AD%D8%A7%D8%A8%D8%A8%20%D8%A3%D8%B9%D8%B1%D9%81%20%D8%AA%D9%81%D8%A7%D8%B5%D9%8A%D9%84%20%D8%AA%D9%86%D9%81%D9%8A%D8%B0%20%D9%85%D8%B4%D8%B1%D9%88%D8%B9." id="hero-whatsapp" target="_blank" rel="noopener noreferrer">ناقش مشروعك على واتساب</a>
+            <a class="button button-outline" href="#works-section" id="hero-primary">شوف شغلنا <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6v12h12"/></svg></a>
           </div>
+          <a class="hero-assistant-link" href="#assistant" id="hero-secondary">جهّز طلبك مع المساعد <span aria-hidden="true">←</span></a>
           <div class="hero-note"><span></span><span data-company="tagline">نصنع محتوى… يترك أثر</span></div>
         </div>
       </div>
@@ -90,6 +94,16 @@
           <p id="ai-ads-description">نماذج إعلانية مبتكرة لمنتجات الأغذية والألبان، مصممة باستخدام تقنيات الذكاء الاصطناعي.</p>
         </div>
         <div id="ai-ads-grid" class="works-grid"></div>
+      </div>
+    </section>
+
+    <section class="ai-ads-section" id="ai-perfume-ads" aria-labelledby="ai-perfume-title" hidden>
+      <div class="section container">
+        <div class="section-heading ai-ads-heading">
+          <div><span class="eyebrow" id="ai-perfume-eyebrow">إبداع بالذكاء الاصطناعي</span><h2 id="ai-perfume-title">إعلانات العطور بالذكاء الاصطناعي</h2></div>
+          <p id="ai-perfume-description">نموذج إعلاني للعطور، مصنوع باستخدام تقنيات الذكاء الاصطناعي.</p>
+        </div>
+        <div id="ai-perfume-grid" class="works-grid fashion-gallery"></div>
       </div>
     </section>
 

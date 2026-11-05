@@ -6,6 +6,8 @@
   const escape = value => String(value ?? '').replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
   const iconPaths = {
     camera: '<path d="M14 4h-4L8 7H4a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-4Z"/><circle cx="12" cy="13" r="4"/>',
+    arrowDownLeft: '<path d="M18 6 6 18M6 6v12h12"/>',
+    arrowUpRight: '<path d="M6 18 18 6M6 6h12v12"/>',
     film: '<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M7 3v18M17 3v18M3 8h4M3 16h4M17 8h4M17 16h4m-11-6 5 3-5 3Z"/>',
     cube: '<path d="m12 2 10 5.5v9L12 22 2 16.5v-9Zm0 11v9M2 7.5l10 5.5 10-5.5M7 5l10 5.5"/>',
     social: '<rect x="2" y="4" width="15" height="13" rx="3"/><path d="m5 17 1 4 4-4m7-10h2a3 3 0 0 1 3 3v7l-3-1h-2M6 9h7M6 12h4"/>',
@@ -69,10 +71,14 @@
     if (highlightAt >= 0) title.innerHTML = `${escape(C.hero.title.slice(0,highlightAt))}<span class="hero-title-accent">${escape(C.hero.highlight)}</span>${escape(C.hero.title.slice(highlightAt+C.hero.highlight.length))}`;
     else title.textContent = C.hero.title;
     $('#hero-description').textContent = C.hero.description;
-    $('#hero-primary').innerHTML = `${escape(C.hero.primary)} <span aria-hidden="true">↙</span>`;
+    $('#hero-primary').innerHTML = `${escape(C.hero.primary)} ${icon('arrowDownLeft')}`;
     $('#hero-primary').href = C.hero.primaryHref;
     $('#hero-secondary').innerHTML = `${escape(C.hero.secondary)} <span aria-hidden="true">←</span>`;
     $('#hero-secondary').href = C.hero.secondaryHref;
+    // اتصال مباشر بالكويت، مستقل عن نافذة اختيار رقم واتساب في بقية الأزرار.
+    const heroWhatsApp = $('#hero-whatsapp');
+    heroWhatsApp.innerHTML = `${icon('whatsapp')}<span>${escape(C.hero.whatsappLabel)}</span>`;
+    heroWhatsApp.href = waUrl(C.hero.whatsappMessage);
     const textBindings = {'services-eyebrow':'servicesEyebrow','services-title':'servicesTitle','services-description':'servicesDescription','assistant-title':'assistantTitle','assistant-description':'assistantDescription','contact-title':'contactTitle','contact-description':'contactDescription','contact-note':'contactNote'};
     Object.entries(textBindings).forEach(([id,key]) => $('#'+id).textContent = C.sections[key]);
     $$('[data-icon]').forEach(el => el.innerHTML = icon(el.dataset.icon));
@@ -158,6 +164,7 @@
   function initWorks() {
     initGallery(C.works, C.portfolio, {section:'works-section', title:'works-title', eyebrow:'works-eyebrow', description:'works-description', grid:'works-grid'});
     initGallery(C.aiAds.videos, C.aiAds, {section:'ai-food-ads', title:'ai-ads-title', eyebrow:'ai-ads-eyebrow', description:'ai-ads-description', grid:'ai-ads-grid'});
+    initGallery(C.aiPerfume.videos, C.aiPerfume, {section:'ai-perfume-ads', title:'ai-perfume-title', eyebrow:'ai-perfume-eyebrow', description:'ai-perfume-description', grid:'ai-perfume-grid'});
     initGallery(C.fashion.videos, C.fashion, {section:'fashion-section', title:'fashion-title', eyebrow:'fashion-eyebrow', description:'fashion-description', grid:'fashion-grid'});
     initVideoPlayers();
   }

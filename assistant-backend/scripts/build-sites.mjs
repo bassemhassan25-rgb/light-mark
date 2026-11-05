@@ -1,0 +1,13 @@
+import {build} from 'esbuild';
+import fs from 'node:fs/promises';
+import path from 'node:path';
+const root=path.resolve(process.argv[2]||path.resolve(import.meta.dirname,'..'));
+const manifest=JSON.parse(await fs.readFile(path.join(root,'.openai/hosting.json'),'utf8'));
+if(!manifest.project_id||manifest.static||manifest.d1!=='DB')throw new Error('Expected existing Sites Worker identity and DB binding.');
+await fs.rm(path.join(root,'dist'),{recursive:true,force:true});
+await fs.mkdir(path.join(root,'dist/server'),{recursive:true});await fs.mkdir(path.join(root,'dist/.openai'),{recursive:true});
+await build({entryPoints:[path.join(root,'src/sites-worker.mjs')],bundle:true,format:'esm',platform:'browser',target:'es2022',outfile:path.join(root,'dist/server/index.js'),legalComments:'eof'});
+await fs.writeFile(path.join(root,'dist/.openai/hosting.json'),JSON.stringify(manifest,null,2)+'\n');
+await fs.cp(path.join(root,'drizzle'),path.join(root,'dist/drizzle'),{recursive:true});
+const code=await fs.readFile(path.join(root,'dist/server/index.js'),'utf8');const module=await import('data:text/javascript;base64,'+Buffer.from(code).toString('base64'));if(typeof module.default?.fetch!=='function')throw new Error('Missing Worker fetch export');
+console.log('Built and validated companion Worker ESM, manifest and schema migrations.');

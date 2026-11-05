@@ -1,0 +1,17 @@
+import fs from 'node:fs/promises';
+const root=new URL('../',import.meta.url);
+const config=await fs.readFile(new URL('assets/assistant/config.js',root),'utf8');
+const value=config.match(/const SERVICE_URL = '([^']*)'/)?.[1];
+if(!value)throw new Error('Assistant is local-review only: set the published HTTPS companion service URL before publishing the integrated site.');
+const service=new URL(value);
+if(service.protocol!=='https:'||service.username||service.password||service.search||service.hash||service.pathname!=='/'||['localhost','127.0.0.1'].includes(service.hostname))throw new Error('Use the permanent HTTPS origin of the companion service.');
+const origin='https://basmatdaw.com';
+const response=await fetch(new URL('/v1/config',service),{headers:{Origin:origin},signal:AbortSignal.timeout(10000)});
+if(!response.ok||response.headers.get('Access-Control-Allow-Origin')!==origin)throw new Error('Companion service configuration / production CORS check failed.');
+const settings=(await response.json()).settings;if(!settings||!settings.enabled)throw new Error('Assistant is not enabled in the service.');
+const session=await fetch(new URL('/v1/session',service),{method:'POST',headers:{Origin:origin,'Content-Type':'application/json'},body:'{}',signal:AbortSignal.timeout(10000)});
+if(!session.ok)throw new Error('Companion service session / database / secret configuration failed.');
+const body=await session.json();if(!body.sessionToken)throw new Error('No visitor session issued.');
+console.log('Production companion URL, CORS, database and visitor-session checks passed.');
+console.log(body.aiAvailable?'OpenAI is configured; verify a live answer before release.':'OpenAI is not configured: grounded FAQ replies and lead saving are available; live AI is not active.');
+console.log('No files were published and no customer request was submitted.');

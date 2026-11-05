@@ -1,0 +1,12 @@
+import fs from 'node:fs/promises';
+import vm from 'node:vm';
+import path from 'node:path';
+const root=path.resolve(import.meta.dirname,'..'),scope={window:{}};
+vm.runInNewContext(await fs.readFile(path.join(root,'content.js'),'utf8'),scope,{timeout:1000});
+const c=scope.window.SITE_CONTENT;
+const groups=[['نماذج من شغلنا',c.works],['إعلانات الأغذية والألبان بالذكاء الاصطناعي',c.aiAds.videos],['إعلانات العطور بالذكاء الاصطناعي',c.aiPerfume?.videos||[]],['الأزياء والموضة',c.fashion.videos]];
+const data={source:'https://basmatdaw.com/',company:c.company,about:c.sections.contactNote,services:c.services.map(({id,title,description})=>({id,title,description})),contacts:c.whatsappContacts.map(({id,label,display,number})=>({id,label,display,url:'https://wa.me/'+number})),work:groups.flatMap(([category,list])=>list.map(item=>({title:item.title,category,url:'https://basmatdaw.com/#'+item.id,description:item.description||'نموذج منشور؛ لا يدل وحده على علاقة عميل تجاري.'}))),prices:[],hours:[],bookingPolicies:[],email:[],socialAccounts:[],additionalSiteMentions:[c.hero.description],needsTeamConfirmation:['تصوير العقارات','تصوير الأشخاص','تصميم المنشورات كخدمة مستقلة','كتابة النصوص كخدمة مستقلة','الأسعار والباقات','ساعات العمل','سياسة الحجز والتعديل والإلغاء والتسليم','العمل خارج الكويت']};
+await fs.writeFile(path.join(root,'assistant-backend/data/site-knowledge.json'),JSON.stringify(data,null,2)+'\n');
+const mark=await fs.readFile(path.join(root,'assets/mark.svg'),'utf8');
+await fs.writeFile(path.join(root,'assistant-backend/src/brand.mjs'),'export const MARK = '+JSON.stringify(mark)+';\n');
+console.log('Synced the assistant knowledge from the actual site content.');

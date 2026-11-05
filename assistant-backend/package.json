@@ -1,0 +1,14 @@
+{
+  "name": "basmat-assistant-service",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22.13" },
+  "scripts": {
+    "dev": "node scripts/serve-local.mjs",
+    "build": "node scripts/build.mjs",
+    "test": "node tests/service.test.mjs && node tests/sites.test.mjs",
+    "check": "node --check src/worker.mjs && node --check src/admin.mjs && node --check src/auth.mjs && node --check src/store.mjs && node --check src/answers.mjs"
+  },
+  "devDependencies": { "esbuild": "0.27.0" }
+}

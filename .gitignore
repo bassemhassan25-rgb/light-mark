@@ -1,0 +1,9 @@
+assistant-backend/node_modules/
+assistant-backend/.local/
+assistant-backend/.wrangler/
+assistant-backend/.dev.vars*
+assistant-backend/.env*
+!assistant-backend/.env.example
+assistant-backend/wrangler.jsonc
+assistant-backend/dist/
+output/
