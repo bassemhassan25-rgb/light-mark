@@ -2,7 +2,7 @@
   'use strict';
   // After the companion service is published, put its permanent HTTPS URL here.
   // This is a public address, never an OpenAI key or administration credential.
-  const SERVICE_URL = 'https://basmat-daw-studio-kw.paleskunk2.chatgpt.site';
+  const SERVICE_URL = 'https://basmat-daw-studio-kw.d6b7fdggwf.chatgpt.site';
   const script = document.currentScript;
   const assets = new URL('./', script.src).href;
   const siteBase = new URL('../../', script.src).href;
@@ -18,6 +18,6 @@
     services: content.services.map(({id,title,description}) => ({id,title,description})),
     character:true, position:'left', characterSize:280, autoRotate:true,
     modelURL:assets+'models/basmat-photographer-3d.glb', fallbackURL:'', retentionDays:0,
-    enabled:true, scope:'home', pages:[], version:'standalone-1'
+    enabled:true, scope:'home', pages:[], version:'standalone-2'
   };
 })();

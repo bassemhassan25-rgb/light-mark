@@ -56,8 +56,8 @@ npm --prefix assistant-backend run dev
 
 ## الخدمة المرتبطة بالموقع
 
-عنوان الخدمة: `https://basmat-daw-studio-kw.paleskunk2.chatgpt.site`.
-لوحة الإدارة: `https://basmat-daw-studio-kw.paleskunk2.chatgpt.site/admin/`.
+عنوان الخدمة: `https://basmat-daw-studio-kw.d6b7fdggwf.chatgpt.site`.
+لوحة الإدارة: `https://basmat-daw-studio-kw.d6b7fdggwf.chatgpt.site/admin/`.
 
 نسخة Sites تستخدم `src/sites-worker.mjs`: تسجيل الدخول عبر ChatGPT بحساب مالك الموقع يحمي لوحة الإدارة، مع جلسة HttpOnly وCSRF. لا يُستخدم رمز المعاينة المحلي في الإنتاج. المظهر العام للعملاء لا يحتاج تسجيل دخول. حافظ على متغير `ADMIN_OWNER_ID` لمالك الموقع، وعلى أسرار التشفير والجلسات في إعدادات Sites. لتمكين OpenAI: افتح إعدادات المساعد، أدخل مفتاح API صالحًا واختر نموذجًا متاحًا، ثم احفظ. المفتاح لا يعود إلى المتصفح بعد الحفظ.
 
