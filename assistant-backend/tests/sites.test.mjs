@@ -12,3 +12,6 @@ test('companion keeps canonical website links and anonymous visitors out of admi
 test('only authenticated owner gets an HttpOnly CSRF-bound admin session',async()=>{
   const response=await sites.fetch(new Request('https://companion.test/admin/api/session',{headers:{'oai-authenticated-user-id':'test-owner-id'}}),env);assert.equal(response.status,200);assert.ok((await response.json()).csrf);const cookie=response.headers.get('set-cookie');assert.match(cookie,/HttpOnly/);assert.match(cookie,/Secure/);assert.ok(await verify(env,cookie.split(';')[0].slice('basmat_admin='.length),'admin'));
 });
+test('hosted admin uses a top-level platform sign-out link',async()=>{
+  const response=await sites.fetch(new Request('https://companion.test/admin/',{headers:{'oai-authenticated-user-id':'test-owner-id'}}),env);assert.equal(response.status,200);assert.match(await response.text(),/href="\/signout-with-chatgpt\?return_to=%2F" target="_top"/);
+});

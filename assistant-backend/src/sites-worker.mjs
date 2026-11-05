@@ -26,7 +26,14 @@ export default {
         return Response.json({csrf:await mac(env,'csrf:'+session.id)},{headers:{'Cache-Control':'no-store',...(token?{'Set-Cookie':adminCookie(token,request)}:{})}});
       }
     }
-    if(path.startsWith('/v1/')||path.startsWith('/admin')||path==='/health')return service.fetch(request,env,ctx);
+    if(path.startsWith('/v1/')||path.startsWith('/admin')||path==='/health') {
+      const response=await service.fetch(request,env,ctx);
+      if(request.method==='GET'&&['/admin','/admin/'].includes(path)&&response.ok) {
+        const html=(await response.text()).replace('<button id="logout" class="quiet" type="button">تسجيل الخروج</button>','<a id="logout" class="button quiet" href="/signout-with-chatgpt?return_to=%2F" target="_top">تسجيل الخروج</a>');
+        return new Response(html,{status:response.status,headers:response.headers});
+      }
+      return response;
+    }
     return Response.redirect(new URL(path+url.search,'https://basmatdaw.com'),302);
   },
   scheduled:service.scheduled
