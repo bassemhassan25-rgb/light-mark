@@ -18,7 +18,7 @@
   };
   const icon = name => `<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">${iconPaths[name] || iconPaths.spark}</svg>`;
   const waUrl = (text, number = C.company.whatsapp) => `https://wa.me/${number.replace(/\D/g,'')}?text=${encodeURIComponent(text)}`;
-  const generalMessage = () => `أهلًا ${C.company.name}، حابب أستفسر عن خدماتكم وطلب عرض سعر لنشاطي في الكويت.`;
+  const generalMessage = () => `أهلًا ${C.company.name}، أود الاستفسار عن خدماتكم وطلب عرض سعر لنشاطي في الكويت.`;
   let whatsappTrigger = null;
   function countryLinks(message, context) {
     return C.whatsappContacts.map((contact,index) => `<a id="${context}-whatsapp-${escape(contact.id)}" class="button ${index===0?'button-gold':'button-outline'} wa-country-link${context==='request'?' summary-send':''}" href="${escape(waUrl(message,contact.number))}" target="_blank" rel="noopener noreferrer">${icon('whatsapp')}<span class="country-link-text"><strong class="country-label">${escape(context==='request'?contact.summaryLabel:contact.label)}</strong><bdi dir="ltr">${escape(contact.display)}</bdi></span></a>`).join('');
@@ -54,14 +54,14 @@
     return new Intl.DateTimeFormat('ar-KW', {year:'numeric',month:'long',day:'numeric'}).format(new Date(year, month - 1, day));
   };
   const fullMessage = () => [
-    `أهلًا ${C.company.name}، حابب أطلب عرض سعر.`, '',
+    `أهلًا ${C.company.name}، أود طلب عرض سعر.`, '',
     `الخدمات: ${selectedServices().map(s => s.title).join('، ')}`,
     `نوع النشاط: ${activityText()}`, `منطقة التنفيذ داخل الكويت: ${areaText()}`,
     `نوع التعاون: ${state.cooperation}`, `الموعد التقريبي: ${dateText()}`,
     state.name.trim() ? `الاسم: ${state.name.trim()}` : '',
     state.business.trim() ? `اسم النشاط: ${state.business.trim()}` : '',
     state.notes.trim() ? `الملاحظات: ${state.notes.trim()}` : '', '',
-    'يا ريت نتواصل لتحديد التفاصيل وعرض السعر المناسب.'
+    'أرجو التواصل لتحديد التفاصيل وعرض السعر المناسب.'
   ].filter(line => line !== null).filter((line,index,all) => line || (all[index-1] && all[index+1])).join('\n');
   function initContent() {
     $$('[data-company]').forEach(el => el.textContent = C.company[el.dataset.company] || '');
@@ -83,7 +83,7 @@
     Object.entries(textBindings).forEach(([id,key]) => $('#'+id).textContent = C.sections[key]);
     $$('[data-icon]').forEach(el => el.innerHTML = icon(el.dataset.icon));
     $$('[data-wa]').forEach(el => {
-      const message = el.dataset.wa === 'advice' ? `أهلًا ${C.company.name}، محتاج ترشيح للخدمة المناسبة لنشاطي في الكويت.` : generalMessage();
+      const message = el.dataset.wa === 'advice' ? `أهلًا ${C.company.name}، أحتاج إلى ترشيح الخدمة المناسبة لنشاطي في الكويت.` : generalMessage();
       el.href = waUrl(message);
       el.dataset.waMessage = message;
       el.setAttribute('aria-haspopup','dialog');
@@ -91,7 +91,7 @@
     });
     $('#contact-whatsapp-links').innerHTML = countryLinks(generalMessage(),'contact');
     $$('[data-phone]').forEach(el => el.href = `tel:${C.company.phone.replace(/[^+\d]/g,'')}`);
-    $('#services-grid').innerHTML = C.services.map((s,i) => `<article class="service-card"><div class="service-top"><span class="service-icon">${icon(s.icon)}</span><span class="service-number" dir="ltr">0${i+1} /</span></div><span class="service-english" dir="ltr">${escape(s.english)}</span><h3>${escape(s.title)}</h3><p class="service-description">${escape(s.description)}</p><div class="service-tags">${s.tags.map(t=>`<span>${escape(t)}</span>`).join('')}</div><button type="button" class="service-select" data-select-service="${escape(s.id)}" aria-label="اختار خدمة ${escape(s.title)}">اختار الخدمة <span aria-hidden="true">↙</span></button></article>`).join('');
+    $('#services-grid').innerHTML = C.services.map((s,i) => `<article class="service-card"><div class="service-top"><span class="service-icon">${icon(s.icon)}</span><span class="service-number" dir="ltr">0${i+1} /</span></div><span class="service-english" dir="ltr">${escape(s.english)}</span><h3>${escape(s.title)}</h3><p class="service-description">${escape(s.description)}</p><div class="service-tags">${s.tags.map(t=>`<span>${escape(t)}</span>`).join('')}</div><button type="button" class="service-select" data-select-service="${escape(s.id)}" aria-label="اختر خدمة ${escape(s.title)}">اختر الخدمة <span aria-hidden="true">↙</span></button></article>`).join('');
     initWorks();
     initHeroVideo();
   }
@@ -192,7 +192,7 @@
   function initVideoPlayers() {
     const showVideoError = video => {
       const card = video.closest('.video-work-card');
-      $('.video-status',card).textContent = 'تعذّر تشغيل الفيديو. جرّب مرة ثانية.';
+      $('.video-status',card).textContent = 'تعذّر تشغيل الفيديو. حاول مرة أخرى.';
       $('.video-fallback',card).hidden = false;
       $('[data-play-work]',card).hidden = false;
     };
@@ -255,22 +255,22 @@
     $('#step-label').textContent = labels[step];
     $('#step-count').textContent = `${arNumber(step+1)} / ${arNumber(labels.length)}`;
     $('#progress-fill').style.width = `${(step+1)/labels.length*100}%`;
-    $('.panel-badge').textContent = step === 6 ? 'راجع طلبك' : 'معاك خطوة بخطوة';
+    $('.panel-badge').textContent = step === 6 ? 'راجع طلبك' : 'معك خطوة بخطوة';
     $('#conversation').innerHTML = `${previousAnswer()}<div class="bot-message" tabindex="-1">${escape(prompts[step])}</div>`;
     $('#form-error').textContent = '';
     $('#back-button').hidden = step === 0;
     $('#step-navigation').hidden = step === 6;
     $('#next-button').innerHTML = (editing ? 'احفظ التعديل' : step === 5 ? 'اعرض ملخص الطلب' : 'التالي') + ' <span aria-hidden="true">←</span>';
     const container = $('#step-content');
-    if(step === 0) container.innerHTML = `<p class="step-title">اختار خدمة أو أكثر</p>${choices(C.services,'services',true,true)}<div id="selection-info" class="selection-info" aria-live="polite">${explanation()}</div>`;
+    if(step === 0) container.innerHTML = `<p class="step-title">اختر خدمة أو أكثر</p>${choices(C.services,'services',true,true)}<div id="selection-info" class="selection-info" aria-live="polite">${explanation()}</div>`;
     if(step === 1) container.innerHTML = `<ul class="service-explanations">${selectedServices().map(s=>`<li><strong>${escape(s.title)}</strong>${escape(s.description)}</li>`).join('')}</ul>${choices(C.assistant.activities,'activity')}<div id="activity-detail-wrap"${state.activity==='نشاط آخر'?'':' hidden'}>${field('activityDetail','نوع نشاطك <span>اختياري</span>','اكتب نوع النشاط',100)}</div>`;
-    if(step === 2) container.innerHTML = `<p class="step-title">اختار المحافظة، أو اكتب المنطقة مباشرة</p>${choices(C.assistant.areas,'area')}${field('areaDetail','المنطقة أو مكان التنفيذ','مثل: السالمية، الشويخ، أو أكثر من منطقة',180)}<p class="input-note">يكفي اختيار المحافظة أو كتابة منطقة داخل الكويت.</p>`;
+    if(step === 2) container.innerHTML = `<p class="step-title">اختر المحافظة، أو اكتب المنطقة مباشرة</p>${choices(C.assistant.areas,'area')}${field('areaDetail','المنطقة أو مكان التنفيذ','مثل: السالمية، الشويخ، أو أكثر من منطقة',180)}<p class="input-note">يكفي اختيار المحافظة أو كتابة منطقة داخل الكويت.</p>`;
     if(step === 3) container.innerHTML = choices(C.assistant.cooperation,'cooperation');
     if(step === 4) {
       const today = new Date(); const localDate = [today.getFullYear(), String(today.getMonth()+1).padStart(2,'0'), String(today.getDate()).padStart(2,'0')].join('-');
-      container.innerHTML = `${choices(C.assistant.timing,'timing')}<div id="date-wrap"${state.timing==='تاريخ محدد'?'':' hidden'}>${field('date','اختار تاريخًا تقريبيًا','',10,`type="date" min="${localDate}"`)}</div><p class="input-note">الموعد النهائي يتحدد بعد الاتفاق على تفاصيل الشغل.</p>`;
+      container.innerHTML = `${choices(C.assistant.timing,'timing')}<div id="date-wrap"${state.timing==='تاريخ محدد'?'':' hidden'}>${field('date','اختر تاريخًا تقريبيًا','',10,`type="date" min="${localDate}"`)}</div><p class="input-note">يُحدَّد الموعد النهائي بعد الاتفاق على تفاصيل العمل.</p>`;
     }
-    if(step === 5) container.innerHTML = `<div class="fields-grid"><div>${field('name','اسمك <span>اختياري</span>','الاسم',100,'autocomplete="name"')}</div><div>${field('business','اسم النشاط <span>اختياري</span>','اسم الشركة أو البراند',120,'autocomplete="organization"')}</div></div><label class="field-label" for="notes">ملاحظات <span>اختياري</span></label><textarea id="notes" name="notes" data-bind="notes" maxlength="1500" rows="4" placeholder="احكيلنا عن فكرتك، عدد المنتجات أو أي تفاصيل تهمّك…">${escape(state.notes)}</textarea><p class="input-note">التفاصيل تفضل في الصفحة لحد ما تختار تكمّل على واتساب.</p>`;
+    if(step === 5) container.innerHTML = `<div class="fields-grid"><div>${field('name','اسمك <span>اختياري</span>','الاسم',100,'autocomplete="name"')}</div><div>${field('business','اسم النشاط <span>اختياري</span>','اسم الشركة أو البراند',120,'autocomplete="organization"')}</div></div><label class="field-label" for="notes">ملاحظات <span>اختياري</span></label><textarea id="notes" name="notes" data-bind="notes" maxlength="1500" rows="4" placeholder="حدّثنا عن فكرتك، أو عدد المنتجات، أو أي تفاصيل تهمّك…">${escape(state.notes)}</textarea><p class="input-note">تبقى التفاصيل في الصفحة حتى تختار الإكمال عبر واتساب.</p>`;
     if(step === 6) renderSummary(container);
     updateNext();
     if(focus) {
@@ -284,7 +284,7 @@
       ['الخدمات',selectedServices().map(s=>s.title).join('، '),0],['نوع النشاط',activityText(),1],['المنطقة',areaText(),2],['التعاون',state.cooperation,3],['الموعد',dateText(),4],
       ['الاسم',state.name.trim()||'غير مضاف',5],['اسم النشاط',state.business.trim()||'غير مضاف',5],['ملاحظات',state.notes.trim()||'لا توجد ملاحظات',5]
     ];
-    container.innerHTML = `<p class="summary-intro">ملخص طلب عرض السعر</p><dl class="summary-list">${rows.map(([label,value,index]) => `<div class="summary-row"><dt>${escape(label)}</dt><dd>${escape(value)}</dd><button class="edit-button" type="button" data-edit="${index}" aria-label="تعديل ${escape(label)}">تعديل</button></div>`).join('')}</dl><div class="summary-whatsapp-actions">${countryLinks(fullMessage(),'request')}</div><p class="send-note">اختار رقم الكويت أو أمريكا لفتح نفس ملخص الطلب.<br>الطلب يتبعت لما تضغط «إرسال» بنفسك داخل واتساب.</p><div class="summary-actions"><button class="copy-button" id="copy-summary" type="button">نسخ تفاصيل الطلب</button><button class="reset-button" id="reset-request" type="button">ابدأ طلب جديد</button></div><p id="copy-status" class="copy-status" role="status"></p>`;
+    container.innerHTML = `<p class="summary-intro">ملخص طلب عرض السعر</p><dl class="summary-list">${rows.map(([label,value,index]) => `<div class="summary-row"><dt>${escape(label)}</dt><dd>${escape(value)}</dd><button class="edit-button" type="button" data-edit="${index}" aria-label="تعديل ${escape(label)}">تعديل</button></div>`).join('')}</dl><div class="summary-whatsapp-actions">${countryLinks(fullMessage(),'request')}</div><p class="send-note">اختر رقم الكويت أو أمريكا لفتح ملخص الطلب نفسه.<br>لن يُرسل الطلب إلا عند ضغطك «إرسال» بنفسك داخل واتساب.</p><div class="summary-actions"><button class="copy-button" id="copy-summary" type="button">نسخ تفاصيل الطلب</button><button class="reset-button" id="reset-request" type="button">ابدأ طلب جديد</button></div><p id="copy-status" class="copy-status" role="status"></p>`;
   }
   function isValid() {
     if(step === 0) return state.services.length>0;
@@ -328,7 +328,7 @@
     }
     if(event.target.closest('#copy-summary')) {
       try { await navigator.clipboard.writeText(fullMessage()); $('#copy-status').textContent='تم نسخ تفاصيل الطلب.'; }
-      catch { $('#copy-status').textContent='النسخ غير متاح في المتصفح. تقدر تكمّل بالرسالة الجاهزة على واتساب.'; }
+      catch { $('#copy-status').textContent='النسخ غير متاح في المتصفح. يمكنك الإكمال بالرسالة الجاهزة عبر واتساب.'; }
     }
   });
   $('#whatsapp-dialog').addEventListener('close',() => whatsappTrigger?.focus({preventScroll:true}));
@@ -337,7 +337,7 @@
   });
   $('#assistant-form').addEventListener('submit', event => {
     event.preventDefault();
-    if(!isValid()) { $('#form-error').textContent = step===4 ? 'اختار موعدًا، ولو اخترت تاريخ محدد يكون اليوم أو بعده.' : 'كمّل الاختيار عشان نقدر نجهّز طلبك.'; return; }
+    if(!isValid()) { $('#form-error').textContent = step===4 ? 'اختر موعدًا، وإذا اخترت تاريخًا محددًا فليكن اليوم أو بعده.' : 'أكمل الاختيار حتى نتمكن من تجهيز طلبك.'; return; }
     if(editing) {editing=false;step=6;} else step=Math.min(step+1,6);
     render(true);
   });
