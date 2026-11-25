@@ -72,7 +72,8 @@ window.SITE_CONTENT = {
     { id: 'work-05', title: 'مشروب في المطبخ — نموذج إعلاني', video: 'assets/works/work-05.mp4', image: 'assets/works/work-05.jpg', width: 576, height: 1024, duration: 59 },
     { id: 'work-06', title: 'تغذية للأمهات — نموذج إعلاني', video: 'assets/works/work-06.mp4', image: 'assets/works/work-06.jpg', width: 576, height: 1024, duration: 47 },
     { id: 'work-07', title: 'تغذية ولياقة — نموذج إعلاني', video: 'assets/works/work-07.mp4', image: 'assets/works/work-07.jpg', width: 576, height: 1024, duration: 24 },
-    { id: 'work-08', title: 'صلصة طماطم — نموذج إعلاني', video: 'assets/works/work-08.mp4', image: 'assets/works/work-08.jpg', width: 1024, height: 576, duration: 45 }
+    { id: 'work-08', title: 'صلصة طماطم — نموذج إعلاني', video: 'assets/works/work-08.mp4', image: 'assets/works/work-08.jpg', width: 1024, height: 576, duration: 45 },
+    { id: 'work-09', title: 'العمرة — فيديو تشويقي', video: 'assets/works/work-09.mp4', image: 'assets/works/work-09.jpg', width: 720, height: 1280, duration: 21 }
   ],
   /* قسم مستقل: فيديوهات إعلانات AI وأوصافها ورسالة واتساب. */
   aiAds: {
