@@ -26,9 +26,8 @@
   if (window.ResizeObserver) { observer = new ResizeObserver(safeBottom); document.querySelectorAll('.mobile-contact,[data-bdaa-avoid]').forEach(node => observer.observe(node)); }
   function fallback() {
     character.replaceChildren();
-    const img = new Image(); img.src = config.fallbackURL || `${config.assets}models/basmat-photographer-fallback.webp`; img.alt = 'مصور بصمة ضوء — معاينة الشخصية'; img.width = 280; img.height = 368; img.decoding = 'async'; img.loading = 'lazy';
-    const button = document.createElement('button'); button.type = 'button'; button.className = 'bdaa-view-3d'; button.textContent = 'عرض 360°'; button.setAttribute('aria-label', 'تحميل المجسم ثلاثي الأبعاد وتدويره'); button.addEventListener('click', () => startCharacter(true));
-    character.append(img, button); character.hidden = false;
+    const img = new Image(); img.src = config.fallbackURL || `${config.assets}models/basmat-photographer-fallback.webp`; img.alt = 'شخصية مساعد بصمة ضوء'; img.width = 280; img.height = 388; img.decoding = 'async'; img.loading = 'lazy';
+    character.append(img); character.hidden = false;
   }
   if (config.character) fallback();
   function applyAppearance() {
@@ -49,22 +48,8 @@
     for(const key of allowed)if(data.settings[key]!==undefined&&!(key==='modelURL'&&!data.settings[key]))config[key]=data.settings[key];
     applyAppearance();
   }).catch(()=>{}) : Promise.resolve();
-  character.addEventListener('bdaa-model-error', () => { characterStarted = false; fallback(); character.querySelector('button').textContent = 'إعادة تحميل 360°'; });
-  async function startCharacter(manual = false) {
-    if (!config.character || characterStarted || (!manual && (navigator.connection?.saveData || motion.matches))) return;
-    if (getComputedStyle(character).display === 'none') return;
-    characterStarted = true;
-    try {
-      const canvas = document.createElement('canvas'), gl = canvas.getContext('webgl2');
-      if (!gl) throw new Error('WebGL unavailable');
-      gl.getExtension('WEBGL_lose_context')?.loseContext();
-      const module = await import(`${config.assets}character.js?v=${config.version}`);
-      const controller = await module.createCharacter(character, config, { opened: open, reduced: motion.matches });
-      root.addEventListener('bdaa-open-state', event => controller.setOpen(event.detail));
-    } catch {
-      characterStarted = false; fallback();
-      character.querySelector('button').textContent = 'إعادة تحميل 360°';
-    }
+  async function startCharacter() {
+    // 3D model disabled for now; the static premium character is always shown.
   }
   function setOpen(value) {
     open = value; root.dataset.open = String(open); panel.hidden = !open;

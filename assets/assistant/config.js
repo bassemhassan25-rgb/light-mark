@@ -18,6 +18,6 @@
     services: content.services.map(({id,title,description}) => ({id,title,description})),
     character:true, position:'left', characterSize:280, autoRotate:true,
     modelURL:assets+'models/basmat-photographer-3d.glb', fallbackURL:'', retentionDays:0,
-    enabled:true, scope:'home', pages:[], version:'standalone-2'
+    enabled:true, scope:'home', pages:[], version:'standalone-3'
   };
 })();
