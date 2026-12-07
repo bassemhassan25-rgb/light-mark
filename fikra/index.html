@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>فكرة إعلانك علينا | بصمة ضوء</title>
+<meta name="description" content="أداة مجانية من بصمة ضوء تمنحك فكرة فيديو إعلاني كاملة جاهزة للتصوير خلال ثوانٍ.">
+<style>
+@font-face{font-family:Tajawal;src:url('../assets/tajawal-arabic-400.woff2') format('woff2');font-weight:400 500;font-display:swap}
+@font-face{font-family:Tajawal;src:url('../assets/tajawal-arabic-700.woff2') format('woff2');font-weight:700 800;font-display:swap}
+:root{--bg:#080e14;--bg2:#0b151e;--card:#101b25;--line:#ffffff1f;--text:#f4f0e8;--mute:#a5afb8;--gold:#d7b675;--gold2:#f0d59e;--wa:#22c55e}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Tajawal',system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.8;font-size:16px;-webkit-text-size-adjust:100%}
+.wrap{max-width:760px;margin:0 auto;padding:0 18px}
+header.top{padding:18px 0;border-bottom:1px solid var(--line);background:rgba(10,16,32,.9)}
+.logo{display:flex;align-items:center;gap:10px;justify-content:center}
+.logo-slot{width:44px;height:44px;border:1.5px dashed var(--gold);border-radius:12px;display:grid;place-items:center;color:var(--gold);font-size:11px;font-weight:700}
+.logo b{font-size:20px;font-weight:800;color:var(--gold2)}
+.logo small{display:block;font-size:12px;color:var(--mute);line-height:1.2}
+.hero{padding:44px 0 30px;text-align:center;background:radial-gradient(ellipse at 50% 0,rgba(212,168,75,.16),transparent 65%)}
+.tag{display:inline-block;padding:4px 14px;border:1px solid var(--gold);color:var(--gold2);border-radius:99px;font-size:13px;margin-bottom:16px}
+h1{font-size:28px;line-height:1.5;font-weight:800;margin-bottom:12px}
+h1 em{font-style:normal;color:var(--gold2)}
+.hero p{color:var(--mute);font-size:17px;max-width:520px;margin:0 auto 24px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font:inherit;font-weight:700;border:0;border-radius:14px;padding:14px 26px;cursor:pointer;text-decoration:none;font-size:17px;transition:.15s}
+.btn:active{transform:scale(.98)}
+.btn-gold{background:var(--gold);color:#1a1405}
+.btn-wa{background:var(--wa);color:#04210e;width:100%;font-size:19px;padding:16px}
+.btn-ghost{background:transparent;color:var(--text);border:1px solid var(--line)}
+section{padding:30px 0}
+h2{font-size:22px;margin-bottom:16px;font-weight:800}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px}
+label{display:block;font-weight:700;margin:14px 0 6px;font-size:15px}
+label small{color:var(--mute);font-weight:400}
+input,select,textarea{width:100%;font:inherit;color:var(--text);background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:16px}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--gold);border-color:transparent}
+textarea{min-height:76px;resize:vertical}
+.row2{display:grid;gap:0 12px}
+@media(min-width:620px){.row2{grid-template-columns:1fr 1fr}h1{font-size:38px}}
+.file{border:1.5px dashed var(--line);border-radius:12px;padding:14px;text-align:center;color:var(--mute);cursor:pointer;display:block;font-weight:400}
+.file img{max-height:90px;border-radius:8px;margin-top:8px}
+.err{color:#ff8b8b;font-size:14px;margin-top:10px;min-height:20px}
+.demo{background:rgba(212,168,75,.1);border:1px solid var(--gold);color:var(--gold2);border-radius:12px;padding:8px 12px;font-size:13px;margin-bottom:12px;display:none}
+#loading{display:none;text-align:center;padding:60px 0}
+.spin{width:54px;height:54px;border-radius:50%;border:4px solid var(--line);border-top-color:var(--gold);margin:0 auto 18px;animation:sp 1s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+#result{display:none}
+.rc{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;margin-bottom:14px}
+.rc h3{font-size:15px;color:var(--gold2);margin-bottom:8px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.rc .big{font-size:24px;font-weight:800;line-height:1.5}
+.rc p{white-space:pre-wrap}
+.copy{font:inherit;font-size:13px;background:transparent;color:var(--gold2);border:1px solid var(--gold);border-radius:99px;padding:2px 14px;cursor:pointer}
+table{width:100%;border-collapse:collapse;font-size:15px}
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:12px}
+th,td{padding:10px 12px;text-align:right;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:var(--bg2);color:var(--gold2);white-space:nowrap}
+tr:last-child td{border-bottom:0}
+td:first-child{white-space:nowrap;color:var(--gold2);font-weight:700}
+.tags{display:flex;flex-wrap:wrap;gap:8px}
+.tags span{background:var(--bg2);border:1px solid var(--line);border-radius:99px;padding:2px 12px;font-size:14px;color:var(--gold2)}
+.cta{background:linear-gradient(160deg,#1a2a4d,#141f38);border:1.5px solid var(--gold);border-radius:22px;padding:22px;margin:22px 0;text-align:center;box-shadow:0 0 40px rgba(212,168,75,.12)}
+.cta h3{font-size:21px;margin-bottom:14px;line-height:1.6}
+.cta .btns{display:grid;gap:10px}
+.steps{display:grid;gap:12px}
+@media(min-width:620px){.steps{grid-template-columns:repeat(3,1fr)}}
+.step{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;text-align:center}
+.step svg{width:42px;height:42px;stroke:var(--gold2);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;margin-bottom:6px}
+.step b{display:block;font-size:17px}
+.step span{color:var(--mute);font-size:14px}
+.works{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(min-width:620px){.works{grid-template-columns:repeat(3,1fr)}}
+.work{aspect-ratio:9/12;border:1.5px dashed var(--line);border-radius:16px;display:grid;place-items:center;color:var(--mute);font-size:13px;background:var(--bg2)}
+footer{border-top:1px solid var(--line);padding:26px 0 40px;text-align:center;color:var(--mute);font-size:14px}
+footer a{color:var(--gold2);text-decoration:none}
+footer .links{display:flex;flex-wrap:wrap;gap:6px 18px;justify-content:center;margin:8px 0 16px}
+@media(max-width:619px){.tw{border:0}table,tbody,tr,td{display:block;width:100%}thead{display:none}tr{background:var(--bg2);border:1px solid var(--line);border-radius:12px;margin-bottom:8px;padding:6px 0}td{border:0;padding:4px 12px}td:nth-child(2)::before{content:'المشهد: ';color:var(--mute)}td:nth-child(3)::before{content:'النص على الشاشة: ';color:var(--mute)}}
+.noprint{}
+@media print{body{background:#fff;color:#000}.noprint,header,.hero,#tool,#how,#works,footer,.copy{display:none!important}.rc,.cta{border-color:#999;background:#fff;color:#000}.rc h3,th,td:first-child{color:#8a6a10}#result{display:block!important}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap"><div class="logo"><img src="../assets/mark.svg" alt="شعار بصمة ضوء" width="44" height="44"><div><b>بصمة ضوء</b><small>Basmat Daw Studio</small></div></div></div></header>
+
+<main>
+<div class="hero"><div class="wrap">
+  <span class="tag">أداة مجانية</span>
+  <h1>احصل على فكرة إعلان احترافية لمنتجك… <em>مجانًا وخلال ثوانٍ</em></h1>
+  <p>اكتب لنا عن مشروعك، ودع فريق بصمة ضوء يقترح عليك فكرة فيديو جاهزة للتصوير.</p>
+  <a class="btn btn-gold" href="#tool">ابدأ الآن</a>
+</div></div>
+
+<section id="tool"><div class="wrap">
+  <div class="demo" id="demoNote">معاينة تجريبية: الفكرة هنا مولّدة من قوالب جاهزة. بعد ربط الذكاء الاصطناعي ستكون مخصّصة لكل نشاط.</div>
+  <form class="panel" id="form" novalidate>
+    <h2>بيانات مشروعك</h2>
+    <label for="name">اسم النشاط التجاري</label>
+    <input id="name" required placeholder="مثال: مطعم الديرة">
+    <label for="type">نوع النشاط</label>
+    <select id="type"><option>مطعم/كافيه</option><option>أغذية ومنتجات</option><option>عطور ومستحضرات</option><option>أزياء</option><option>عقارات</option><option>عيادة/صحة وجمال</option><option>سفر وسياحة</option><option>خدمات</option><option>أخرى</option></select>
+    <label for="product">المنتج أو الخدمة التي تريد الإعلان عنها</label>
+    <input id="product" required placeholder="مثال: قهوة مختصة محمصة محليًا">
+    <label for="edge">ما الذي يميّزك عن المنافسين؟ <small>(اختياري)</small></label>
+    <textarea id="edge" placeholder="مثال: نحمّص الحبوب يوميًا"></textarea>
+    <label for="aud">الجمهور المستهدف <small>(اختياري)</small></label>
+    <input id="aud" placeholder="مثال: شباب 20–35 في الكويت">
+    <div class="row2">
+      <div><label for="goal">هدف الفيديو</label><select id="goal"><option>زيادة المبيعات</option><option>التعريف بالمشروع</option><option>الإعلان عن عرض أو خصم</option><option>افتتاح جديد</option></select></div>
+      <div><label for="plat">المنصة</label><select id="plat"><option>ريلز إنستجرام</option><option>تيك توك</option><option>سناب شات</option><option>يوتيوب شورتس</option></select></div>
+      <div><label for="dur">مدة الفيديو</label><select id="dur"><option value="15">15 ثانية</option><option value="30" selected>30 ثانية</option><option value="60">60 ثانية</option></select></div>
+    </div>
+    <label>رفع صورة المنتج <small>(اختياري)</small></label>
+    <label class="file" for="img"><span id="imgTxt">اضغط لاختيار صورة</span><div id="imgPrev"></div></label>
+    <input id="img" type="file" accept="image/*" hidden>
+    <label for="phone">رقم واتساب للتواصل <small>(اختياري)</small></label>
+    <input id="phone" type="tel" inputmode="tel" dir="ltr" style="text-align:right" placeholder="مثال: 96550000000">
+    <div class="err" id="err" role="alert"></div>
+    <button class="btn btn-gold" type="submit" style="width:100%;margin-top:6px">اصنع فكرتي</button>
+  </form>
+</div></section>
+
+<div id="loading"><div class="wrap"><div class="spin"></div><h2>فريق بصمة ضوء يجهّز فكرتك…</h2><p id="loadHint" style="color:var(--mute);margin-top:8px;min-height:28px"></p></div></div>
+
+<section id="result"><div class="wrap">
+  <div class="rc"><h3>عنوان الفكرة</h3><div class="big" id="r_title"></div></div>
+  <div class="rc"><h3>الفكرة باختصار</h3><p id="r_brief"></p></div>
+  <div class="rc"><h3>التعليق الصوتي كاملًا <button class="copy" data-t="r_vo">نسخ</button></h3><p id="r_vo"></p></div>
+  <div class="rc"><h3>أول 3 ثوانٍ (الخطّاف)</h3><p id="r_hook"></p></div>
+  <div class="rc"><h3>السيناريو مشهدًا بمشهد</h3><div class="tw"><table><thead><tr><th>التوقيت</th><th>ما يظهر في المشهد</th><th>النص على الشاشة</th></tr></thead><tbody id="r_scenes"></tbody></table></div></div>
+  <div class="rc"><h3>الموسيقى والإحساس العام</h3><p id="r_music"></p></div>
+  <div class="rc"><h3>الكابشن جاهزًا للنشر <button class="copy" data-t="r_cap">نسخ</button></h3><p id="r_cap"></p></div>
+  <div class="rc"><h3>10 هاشتاجات <button class="copy" data-t="r_tags_txt">نسخ</button></h3><div class="tags" id="r_tags"></div><span id="r_tags_txt" hidden></span></div>
+  <div class="rc"><h3>نصيحة تصوير احترافية</h3><p id="r_tip"></p></div>
+
+  <div class="cta noprint">
+    <h3>أعجبتك الفكرة؟ فريق بصمة ضوء ينفّذها لك باحترافية: تصوير، مونتاج، وموشن جرافيك.</h3>
+    <div class="btns">
+      <a class="btn btn-wa" id="waBtn" target="_blank" rel="noopener" href="#">نفّذها لي عبر واتساب</a>
+      <button class="btn btn-ghost" id="again" type="button">جرّب فكرة أخرى</button>
+      <button class="btn btn-ghost" id="pdf" type="button">تحميل الفكرة PDF</button>
+    </div>
+  </div>
+</div></section>
+
+<section id="how"><div class="wrap">
+  <h2>كيف تعمل الأداة؟</h2>
+  <div class="steps">
+    <div class="step"><svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg><b>اكتب عن مشروعك</b><span>أخبرنا باسم نشاطك ومنتجك وهدفك</span></div>
+    <div class="step"><svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg><b>احصل على فكرتك</b><span>فكرة كاملة بسيناريو وتعليق وكابشن</span></div>
+    <div class="step"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3z"/></svg><b>ننفّذها لك</b><span>تصوير ومونتاج وموشن جرافيك</span></div>
+  </div>
+</div></section>
+
+<section id="works"><div class="wrap">
+  <h2>من أعمالنا</h2>
+  <div class="works"><div class="work">مكان عمل 1</div><div class="work">مكان عمل 2</div><div class="work">مكان عمل 3</div><div class="work">مكان عمل 4</div><div class="work">مكان عمل 5</div><div class="work">مكان عمل 6</div></div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <b style="color:var(--gold2)">بصمة ضوء – الكويت</b>
+  <div class="links"><a href="https://basmatdaw.com">basmatdaw.com</a><a href="https://instagram.com/lightmarkq8" target="_blank" rel="noopener">إنستجرام @lightmarkq8</a></div>
+  <a class="btn btn-wa" style="width:auto;font-size:16px;padding:10px 22px" target="_blank" rel="noopener" href="https://wa.me/96560979388">تواصل عبر واتساب</a>
+</div></footer>
+
+<script>
+/* اضبط رابط خدمة الذكاء الاصطناعي هنا بعد نشر worker/worker.js. إن تُرك فارغًا تعمل الأداة بوضع المعاينة. */
+var API_URL = "https://fikra.bassemhassan25.workers.dev/";
+var DAILY_LIMIT = 3; /* عدد الأفكار المسموح لكل جهاز في اليوم */
+var WA = "96560979388";
+var $ = function(i){return document.getElementById(i)};
+var imgData = null, last = null;
+if(!API_URL) $("demoNote").style.display = "block";
+
+$("img").addEventListener("change", function(e){
+  var f = e.target.files[0]; if(!f){imgData=null;return}
+  var r = new FileReader();
+  r.onload = function(){
+    var im = new Image();
+    im.onload = function(){
+      var s = Math.min(1, 900/Math.max(im.width, im.height));
+      var c = document.createElement("canvas"); c.width = im.width*s; c.height = im.height*s;
+      c.getContext("2d").drawImage(im,0,0,c.width,c.height);
+      imgData = c.toDataURL("image/jpeg",.8);
+      $("imgTxt").textContent = "تم اختيار الصورة";
+      $("imgPrev").innerHTML = '<img alt="معاينة" src="'+imgData+'">';
+    };
+    im.src = r.result;
+  };
+  r.readAsDataURL(f);
+});
+
+function val(i){return $(i).value.trim()}
+
+$("form").addEventListener("submit", function(e){
+  e.preventDefault();
+  if(!val("name")||!val("product")){ $("err").textContent = "فضلًا اكتب اسم النشاط والمنتج أو الخدمة."; return }
+  $("err").textContent = "";
+  var d = {name:val("name"),type:val("type"),product:val("product"),edge:val("edge"),aud:val("aud"),goal:val("goal"),plat:val("plat"),dur:+val("dur"),lang:"فصحى",image:imgData,phone:val("phone")};
+  last = d;
+  $("tool").style.display = "none"; $("result").style.display = "none"; $("loading").style.display = "block";
+  window.scrollTo({top:0,behavior:"smooth"});
+  var used = getUsed();
+  if(used >= DAILY_LIMIT){ $("loading").style.display="none"; $("tool").style.display="block"; $("err").textContent = "وصلت إلى الحد اليومي من الأفكار المجانية ("+DAILY_LIMIT+"). عد غدًا، أو تواصل معنا مباشرة عبر واتساب."; return }
+  var payload = {name:d.name,type:d.type,product:d.product,edge:d.edge,aud:d.aud,goal:d.goal,plat:d.plat,dur:d.dur,lang:d.lang,image:d.image};
+  var hint = $("loadHint"); hint.textContent = "";
+  var t1 = setTimeout(function(){hint.textContent="نكتب لك فكرة كاملة، وقد يستغرق الأمر نحو نصف دقيقة…"},6000);
+  var t2 = setTimeout(function(){hint.textContent="ما زلنا نعمل على فكرتك، لحظات قليلة…"},25000);
+  var ctrl = new AbortController(); var t3 = setTimeout(function(){ctrl.abort()},90000);
+  var job = API_URL
+    ? fetch(API_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload),signal:ctrl.signal}).then(function(r){if(!r.ok)throw new Error("http");return r.json()}).then(function(j){ if(!j||!j.title||!j.scenes||!j.scenes.length) throw new Error("shape"); return j })
+    : Promise.resolve(demoIdea(d));
+  job.then(function(x){ setUsed(used+1); show(x,d) }).catch(function(){
+    $("loading").style.display = "none"; $("tool").style.display = "block";
+    $("err").textContent = "تعذّر توليد الفكرة الآن. حاول مرة أخرى بعد قليل، أو تواصل معنا عبر واتساب.";
+  }).then(function(){clearTimeout(t1);clearTimeout(t2);clearTimeout(t3)});
+});
+function dayKey(){return "fikra_"+new Date().toISOString().slice(0,10)}
+function getUsed(){try{return +localStorage.getItem(dayKey())||0}catch(e){return 0}}
+function setUsed(n){try{localStorage.setItem(dayKey(),String(n))}catch(e){}}
+
+function fixTimes(sc,d){
+  var n=sc.length,T=(d&&d.dur)||30; if(n<2) return;
+  var step=(T-3)/(n-1),a=3;
+  sc[0].time="0 – 3 ث";
+  for(var i=1;i<n;i++){var b=(i===n-1)?T:Math.round(3+step*i);sc[i].time=a+" – "+b+" ث";a=b}
+}
+function show(x,d){
+  $("loading").style.display = "none";
+  $("r_title").textContent = x.title; $("r_brief").textContent = x.brief; $("r_vo").textContent = x.voiceover;
+  $("r_hook").textContent = x.hook; $("r_music").textContent = x.music; $("r_cap").textContent = x.caption; $("r_tip").textContent = x.tip;
+  var tb = $("r_scenes"); tb.innerHTML = "";
+  fixTimes(x.scenes,d);
+  x.scenes.forEach(function(s){
+    var tr = document.createElement("tr");
+    [s.time,s.scene,s.text].forEach(function(t){var td=document.createElement("td");td.textContent=t;tr.appendChild(td)});
+    tb.appendChild(tr);
+  });
+  var tg = $("r_tags"); tg.innerHTML = "";
+  x.hashtags.slice(0,10).forEach(function(h){var s=document.createElement("span");s.textContent=h;tg.appendChild(s)});
+  $("r_tags_txt").textContent = x.hashtags.slice(0,10).join(" ");
+  var msg = "مرحبًا بصمة ضوء، استخدمت أداة فكرة إعلانك علينا وحصلت على فكرة بعنوان: "+x.title+"، وأريد تنفيذها لنشاطي: "+d.name+(d.phone?"، ورقم واتساب للتواصل: "+d.phone:"");
+  $("waBtn").href = "https://wa.me/"+WA+"?text="+encodeURIComponent(msg);
+  $("result").style.display = "block";
+  $("result").scrollIntoView({behavior:"smooth"});
+}
+
+document.addEventListener("click", function(e){
+  var b = e.target.closest(".copy"); if(!b) return;
+  var t = $(b.dataset.t).textContent;
+  var done = function(){ b.textContent = "تم النسخ"; setTimeout(function(){b.textContent="نسخ"},1500) };
+  if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(t).then(done,fallback) } else fallback();
+  function fallback(){ var a=document.createElement("textarea"); a.value=t; document.body.appendChild(a); a.select(); try{document.execCommand("copy");done()}catch(_){} a.remove() }
+});
+$("again").addEventListener("click", function(){ $("result").style.display="none"; $("tool").style.display="block"; $("tool").scrollIntoView({behavior:"smooth"}) });
+$("pdf").addEventListener("click", function(){ window.print() });
+
+/* ===== وضع المعاينة: قوالب بدل الذكاء الاصطناعي ===== */
+var T = {
+ "مطعم/كافيه":{h:"لقطة قريبة لأول لقمة يتصاعد منها البخار",v:"طبق يخرج من المطبخ والبخار يتصاعد منه",tip:"صوّر الطعام بجانب نافذة أو ضوء ناعم، وحرّك الكاميرا ببطء حول الطبق."},
+ "أغذية ومنتجات":{h:"يد تفتح العبوة ويظهر المنتج طازجًا",v:"فتح العبوة وتقديم المنتج على مائدة",tip:"استخدم خلفية بسيطة وأضف لقطة مقرّبة لملمس المنتج."},
+ "عطور ومستحضرات":{h:"رشّة عطر بالتصوير البطيء أمام ضوء ذهبي",v:"زجاجة تلمع في ضوء دافئ",tip:"صوّر على سطح عاكس مع إضاءة جانبية لإبراز شكل الزجاجة."},
+ "أزياء":{h:"تبديل سريع للإطلالات على إيقاع الموسيقى",v:"قطع الأزياء في حركة وخطوات واثقة",tip:"صوّر في الصباح بإضاءة طبيعية وثبّت الهاتف على حامل لحركة ثابتة."},
+ "عقارات":{h:"لقطة جوية تقترب من الواجهة عند الغروب",v:"جولة في أرجاء العقار من المدخل إلى الإطلالة",tip:"صوّر وقت الغروب وأبقِ الكاميرا بمستوى النظر مع حركة بطيئة."},
+ "عيادة/صحة وجمال":{h:"سؤال على الشاشة يخصّ مشكلة يعرفها المشاهد",v:"لقطات هادئة لأجواء العيادة وابتسامة العميل",tip:"احرص على نظافة الكادر وإضاءة ناعمة، واحصل على موافقة من يظهر أمام الكاميرا."},
+ "سفر وسياحة":{h:"لقطة من نافذة الطائرة مع نص: وجهتك القادمة",v:"مشاهد وجهات تتبدّل بسرعة مع حقيبة سفر",tip:"اجمع لقطات واسعة وأخرى قريبة، وصوّر عند شروق الشمس."},
+ "خدمات":{h:"قبل وبعد في ثانيتين",v:"لقطات للعمل أثناء التنفيذ ثم النتيجة",tip:"أظهر النتيجة النهائية بوضوح في آخر الفيديو مع لقطة لفريق العمل."},
+ "أخرى":{h:"سؤال صادم يظهر على الشاشة ثم لقطة للمنتج",v:"عرض المنتج في موقف حقيقي من الحياة اليومية",tip:"ابدأ بأقوى لقطة عندك، وثبّت الإضاءة قبل التصوير."}
+};
+function demoIdea(d){
+  var t = T[d.type] || T["أخرى"], n = d.name, p = d.product;
+  var edge = d.edge ? ("ما يميّزنا: "+d.edge+".") : "";
+  var aud = d.aud || "جمهورك في الكويت";
+  var goalLine = {"زيادة المبيعات":"اطلب الآن","التعريف بالمشروع":"تعرّف علينا","الإعلان عن عرض أو خصم":"العرض لفترة محدودة","افتتاح جديد":"افتتاحنا قريبًا"}[d.goal];
+  var vo = "هل جرّبت "+p+" كما يجب أن يكون؟ مع "+n+" ستجد الجودة التي تبحث عنها. "+edge+" "+goalLine+"، ودع التجربة تتحدث عنك.";
+  var s = d.dur;
+  var sc = [
+    {time:"0 – 3 ث",scene:t.h,text:"هل جرّبت "+p+"؟"},
+    {time:"3 – "+Math.round(s*.4)+" ث",scene:t.v+" لإبراز "+p,text:n},
+    {time:Math.round(s*.4)+" – "+Math.round(s*.75)+" ث",scene:"لقطات قريبة لأبرز ما يميّز المنتج"+(d.edge?" ("+d.edge+")":""),text:d.edge||"جودة تلمسها من أول لحظة"},
+    {time:Math.round(s*.75)+" – "+s+" ث",scene:"لقطة ختامية بشعار "+n+" وعبارة الدعوة للتواصل",text:goalLine}
+  ];
+  var base = n.replace(/\s+/g,"_");
+  return {
+    title:"«"+p+"»… كما لم تره من قبل",
+    brief:"فيديو "+s+" ثانية لـ"+d.plat+" يبدأ بخطّاف بصري يلفت انتباه "+aud+"، ثم يعرض "+p+" من "+n+" في مشاهد قصيرة سريعة، وينتهي بدعوة واضحة: "+goalLine+".",
+    voiceover:vo,
+    hook:t.h+"، مع نص على الشاشة يطرح سؤالًا يثير الفضول.",
+    scenes:sc,
+    music:"إيقاع عصري حيوي بطابع خليجي خفيف، يبدأ هادئًا ثم يرتفع عند عرض المنتج، وإحساس عام من الفخامة والدفء.",
+    caption:p+" من "+n+". "+edge+" "+goalLine+" 🤍\nللطلب والاستفسار تواصل معنا الآن.",
+    hashtags:["#الكويت","#kuwait","#q8","#"+base,"#الخليج","#كويتيات","#اعلان_كويتي","#ريلز","#محتوى_كويتي","#دعم_المشاريع_الصغيرة"],
+    tip:t.tip
+  };
+}
+</script>
+</body>
+</html>
